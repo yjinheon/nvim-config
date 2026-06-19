@@ -153,7 +153,6 @@ end
 
 local markdown_frontmatter_dirs = {
   "~/workspace/astro-blog",
-  "~/workspace/clickhouse/clickhouse-playground-book",
 }
 
 local function is_in_markdown_frontmatter_dir(path)
