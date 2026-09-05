@@ -155,8 +155,18 @@ local markdown_frontmatter_dirs = {
   "~/workspace/astro-blog",
 }
 
-local function is_in_markdown_frontmatter_dir(path)
+local markdown_frontmatter_files = {
+  "~/workspace/llm-wiki/CONCEPTS.md",
+}
+
+local function should_update_markdown_frontmatter(path)
   local normalized_path = vim.fs.normalize(path)
+
+  for _, file in ipairs(markdown_frontmatter_files) do
+    if normalized_path == vim.fs.normalize(vim.fn.expand(file)) then
+      return true
+    end
+  end
 
   for _, dir in ipairs(markdown_frontmatter_dirs) do
     local normalized_dir = vim.fs.normalize(vim.fn.expand(dir))
@@ -174,7 +184,7 @@ local function update_markdown_frontmatter()
     return
   end
 
-  if not is_in_markdown_frontmatter_dir(path) then
+  if not should_update_markdown_frontmatter(path) then
     return
   end
 
