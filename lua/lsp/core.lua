@@ -164,7 +164,18 @@ function M.capabilities()
   return vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
 end
 
+function M.enabled_servers(servers)
+  local enabled = {}
+  for name, cfg in pairs(servers) do
+    if cfg.enabled ~= false then
+      enabled[name] = cfg
+    end
+  end
+  return enabled
+end
+
 function M.setup_servers(servers)
+  servers = M.enabled_servers(servers)
   require("mason-tool-installer").setup({ ensure_installed = M.mason_package_names(servers) })
 
   local capabilities = M.capabilities()
