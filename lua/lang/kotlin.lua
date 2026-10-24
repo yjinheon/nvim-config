@@ -15,7 +15,10 @@ end
 
 function M.lsp_server()
   local mason_kotlin_lsp = mason_package_path("kotlin-lsp")
+  local manual_kotlin_lsp = vim.fn.stdpath("data")
+    .. "/kotlin-lsp-manual/kotlin-server-263.4421.0/bin/intellij-server"
   local mason_cmd = first_executable({
+    manual_kotlin_lsp,
     vim.fn.exepath("intellij-server"),
     vim.fn.glob(mason_kotlin_lsp .. "/kotlin-server-*/bin/intellij-server", true, true)[1],
     mason_kotlin_lsp .. "/bin/intellij-server",
