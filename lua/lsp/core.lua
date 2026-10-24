@@ -101,7 +101,7 @@ function M.default_servers()
             rope_autoimport = {
               enabled = true,
             },
-            pyflakes = { enabled = false },
+            pyflakes = { enabled = true }, -- rope_autoimport code actions need its "undefined name" diagnostics
             pycodestyle = { enabled = false },
             autopep8 = { enabled = false },
             yapf = { enabled = false },
@@ -109,6 +109,8 @@ function M.default_servers()
             pylsp_mypy = { enabled = false },
             pylsp_black = { enabled = false },
             pylsp_isort = { enabled = false },
+            -- system python-lsp-ruff crashes the shared pylsp_code_actions hook (drops rope imports)
+            ruff = { enabled = false },
           },
         },
       },
