@@ -142,7 +142,8 @@ return {
       --colorscheme = "tokyonight-day",
       --colorscheme = "tokyonight-night",
       --     colorscheme = "kanagawa",
-      colorscheme = "catppuccin-frappe",
+      -- Automatically use Latte on light terminals and Mocha on dark terminals.
+      colorscheme = "catppuccin",
       --colorscheme = "monekai",
       -- colorscheme = "monokai-nightasty", -- or "gruvbox" --catppuccin fr:w
       --colorscheme = "catppuccin",
