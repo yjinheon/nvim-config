@@ -24,6 +24,11 @@ return {
         files = {
           hidden = true,
           --ignored = true,
+          actions = require("util.picker_file_actions").actions,
+          win = {
+            input = { keys = require("util.picker_file_actions").keys },
+            list = { keys = require("util.picker_file_actions").keys },
+          },
         },
       },
     },
